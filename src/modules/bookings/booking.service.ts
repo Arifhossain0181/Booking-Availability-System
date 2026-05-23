@@ -157,7 +157,8 @@ export const bookingService = {
             );
 
             await session.commitTransaction();
-            return booking[0];
+            // Convert Mongoose document to plain object for JSON serialization
+            return booking[0].toObject();
         } finally {
             await session.endSession();
         }
@@ -183,7 +184,8 @@ export const bookingService = {
                 .populate('userId', 'name email')
                 .sort({ start: 1 })
                 .skip(skip)
-                .limit(limit),
+                .limit(limit)
+                .lean(),
             Booking.countDocuments(filter)
         ]);
 
@@ -208,7 +210,7 @@ export const bookingService = {
             filter,
             { status: 'CANCELLED', cancelledAt: new Date() },
             { new: true }
-        );
+        ).lean();
 
         if (!booking) {
             throw new APPError('Booking not found or cannot be canceled', 404);

@@ -85,7 +85,7 @@ export const availabilityService = {
             orgId,
             status: 'CONFIRMED',
             start: { $gte: dayStart, $lte: dayEnd },
-        }).sort({ start: 1 });
+        }).sort({ start: 1 }).lean();
 
         // Build blocked periods from bookings and buffers
         const bufferMinutes = resource.bufferMinutes || 0;
@@ -190,7 +190,7 @@ export const availabilityService = {
             status: 'CONFIRMED',
             start: { $gte: dayStart },
             end: { $lte: dayEnd },
-        }).sort({ start: 1 });
+        }).sort({ start: 1 }).lean();
 
         const result: Record<string, AvailabilitySlot[]> = {};
         let current = start;

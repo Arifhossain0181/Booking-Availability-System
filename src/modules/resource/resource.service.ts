@@ -18,7 +18,7 @@ export const resourceService = {
                 orgId,
                 bufferMinutes: input.bufferMinutes || 0,
             });
-            return resource;
+            return resource.toObject();
         } catch (error: any) {
             if (error instanceof APPError) {
                 throw error;
@@ -32,7 +32,7 @@ export const resourceService = {
         return Resource.find({
             orgId,
             isActive: true,
-        }).sort({ name: 1 });
+        }).sort({ name: 1 }).lean();
     },
 
     async getById(orgId: string, resourceId: string) {
@@ -40,7 +40,7 @@ export const resourceService = {
             _id: resourceId,
             orgId,
             isActive: true,
-        });
+        }).lean();
         return resource;
     },
 
@@ -49,7 +49,7 @@ export const resourceService = {
             { _id: resourceId, orgId, isActive: true },
             { $set: input },
             { new: true, runValidators: true }
-        );
+        ).lean();
         if (!resource) throw new APPError('Resource not found', 404);
         return resource;
     },
@@ -59,7 +59,7 @@ export const resourceService = {
             { _id: resourceId, orgId },
             { isActive: false },
             { new: true }
-        );
+        ).lean();
         if (!resource) throw new APPError('Resource not found', 404);
         return resource;
     },

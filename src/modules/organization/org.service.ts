@@ -19,11 +19,11 @@ export const orgService = {
         }
 
         const org = await Organization.create(createData);
-        return org;
+        return org.toObject();
     },
 
     async getById(orgId: string) {
-        const org = await Organization.findById(orgId);
+        const org = await Organization.findById(orgId).lean();
         if (!org) {
             throw new APPError('Organization not found', 404);
         }
@@ -39,7 +39,7 @@ export const orgService = {
             orgId,
             { $set: input },
             { new: true, runValidators: true }
-        );
+        ).lean();
         if (!org) throw new APPError('Organization not found', 404);
         return org;
     },
@@ -53,7 +53,7 @@ export const orgService = {
             orgId,
             { $set: { isActive: false } },
             { new: true }
-        );
+        ).lean();
         if (!org) throw new APPError('Organization not found', 404);
         return org;
     },
