@@ -24,6 +24,6 @@ export const validate = (schema: ZodSchema) => {
     // For GET: store in body (safe since GET has no body)
     // For POST/PATCH: replace body with parsed data
     req.body = result.data;
-    next();
+    return next();
   };
 };

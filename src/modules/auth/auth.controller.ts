@@ -34,7 +34,7 @@ export const authController = {
             res.cookie('token', result.accessToken, TOKEN_COOKIE_OPTIONS);
             return sendCreated(res, result, 'User registered successfully');
         } catch (error) {
-            next(error);
+            return next(error);
         }
     },
 
@@ -48,7 +48,7 @@ export const authController = {
             res.cookie('token', result.accessToken, TOKEN_COOKIE_OPTIONS);
             return sendSuccess(res, result, 'Login successful');
         } catch (error) {
-            next(error);
+            return next(error);
         }
     },
 
@@ -61,7 +61,7 @@ export const authController = {
             res.cookie('token', result.accessToken, TOKEN_COOKIE_OPTIONS);
             return sendSuccess(res, result, 'Access token refreshed successfully');
         } catch (error) {
-            next(error);
+            return next(error);
         }
     },
 
@@ -73,7 +73,7 @@ export const authController = {
             res.clearCookie('refreshToken');
             return sendSuccess(res, {}, 'Logout successful');
         } catch (error) {
-            next(error);
+            return next(error);
         }
     },
 };
